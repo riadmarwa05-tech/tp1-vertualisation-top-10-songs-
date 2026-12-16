@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Apple Top 10 Music</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .song {
+            background: white;
+            padding: 15px;
+            margin: 12px auto;
+            max-width: 600px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Apple Top 10 Songs</h1>
+
+    <div id="songs">Chargement...</div>
+
+    <script>
+        async function loadSongs() {
+            const response = await fetch('/api/songs');
+            const songs = await response.json();
+
+            const container = document.getElementById('songs');
+
+            container.innerHTML = '';
+
+            songs.forEach((song, index) => {
+                container.innerHTML += `
+                    <div class="song">
+                        <h3>${index + 1}. ${song.title}</h3>
+                        <p>Artiste : ${song.artist}</p>
+                        <p>Album : ${song.album}</p>
+                    </div>
+                `;
+            });
+        }
+
+        loadSongs();
+    </script>
+
+</body>
+</html>
